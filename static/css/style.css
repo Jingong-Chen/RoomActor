@@ -1,0 +1,194 @@
+/* RoomActor project page. Header as on the Any3R page; colors of the bodies as in the paper (blue = our motion,
+   amber = training data / second sentence, slate = other methods). */
+:root {
+  --ink: #1d2433;
+  --ink-2: #4a5468;
+  --ink-3: #7a8396;
+  --accent: #4b5bd8;
+  --accent-2: #22b5d6;
+  --ours: #2966ad;
+  --data: #c9822b;
+  --base: #5c6679;
+  --line: #e4e7ee;
+  --narrow: 900px;
+  --wide: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; }
+body {
+  color: var(--ink);
+  background: #fff;
+  font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, .authors, .pill, .tabs button, .stat b, .card .sent, .cmp-label { font-family: "Google Sans", "Noto Sans", system-ui, sans-serif; }
+section, header, footer { margin: 0 auto; padding: 0 16px; }
+.narrow { max-width: var(--narrow); }
+.wide { max-width: var(--wide); }
+section { margin-top: 72px; }
+h2 { font-size: 1.8rem; font-weight: 500; text-align: center; margin: 0 0 16px; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 500; margin: 28px 0 8px; }
+h3.sub { text-align: center; margin-top: 36px; }
+
+/* header */
+header.hero { max-width: 1100px; padding: 72px 16px 8px; text-align: center; }
+.title { font-size: 2.6rem; line-height: 1.22; font-weight: 500; margin: 0 0 22px; letter-spacing: -0.015em; }
+.wordmark {
+  font-weight: 700;
+  background: linear-gradient(100deg, var(--accent-2) 0%, var(--accent) 55%, #7a3fd0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.authors { font-size: 1.18rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; color: #2b3a8f; }
+.authors sup, .affils sup, .notes sup { font-size: 0.68em; margin-left: 1px; }
+.break { flex-basis: 100%; height: 0; }
+.affils { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; color: var(--ink-2); font-size: 1rem; }
+.notes { margin-top: 6px; color: var(--ink-3); font-size: 0.92rem; }
+.links { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px;
+  background: #1f232b; color: #fff; font-size: 1rem; text-decoration: none;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+a.pill:hover { background: #363c49; text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+.pill.off { background: #eceef3; color: var(--ink-3); cursor: default; }
+.pill i { font-size: 1.05rem; }
+
+/* overview video, TL;DR, abstract */
+.teaser { margin-top: 36px; }
+.teaser video { display: block; width: 100%; border-radius: 12px; background: #000; }
+.caption { color: var(--ink-3); font-size: 0.92rem; margin: 10px auto 0; text-align: center; max-width: 900px; }
+.tldr { font-size: 1.08rem; color: var(--ink-2); margin: 0; text-align: center; }
+.tldr b { color: var(--ink); }
+.abstract { text-align: justify; color: var(--ink-2); margin: 0; }
+.lead { color: var(--ink-2); margin: 0 auto 20px; max-width: 880px; }
+.lead.center { text-align: center; margin-top: 18px; }
+
+/* tabs */
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 16px; }
+.tabs button {
+  font-size: 0.95rem; padding: 6px 16px; border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+  border-radius: 999px; cursor: pointer; transition: border-color .15s ease, background .15s ease;
+}
+.tabs.small button { font-size: 0.88rem; padding: 4px 13px; }
+.tabs button:hover { border-color: #c3c9d6; }
+.tabs button.on { background: #1f232b; border-color: #1f232b; color: #fff; }
+
+/* video cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(272px, 100%), 1fr)); gap: 18px; }
+.grid.engine { grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.card video { display: block; width: 100%; background: #000; cursor: pointer; }
+.card .body { padding: 9px 12px 11px; }
+.card .sent { font-weight: 500; font-size: 0.98rem; }
+.card .meta { color: var(--ink-3); font-size: 0.84rem; margin-top: 2px; }
+.photo-card img { display: block; width: 100%; aspect-ratio: 1030 / 384; object-fit: contain; background: #fff; }
+.pair-labels { display: grid; grid-template-columns: 1fr 1fr; font-size: 0.82rem; color: var(--ink-3); padding: 5px 12px 3px; }
+.pair-labels span:last-child { color: var(--data); }
+
+/* 3D viewer */
+.viewer-wrap { position: relative; }
+.pcd { position: relative; width: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fbfbfa;
+  touch-action: none; user-select: none; }
+.pcd canvas { display: block; cursor: grab; }
+.pcd canvas:active { cursor: grabbing; }
+.pcd.active { border-color: #c3c9d6; }
+.panel-labels { position: absolute; inset: 0; pointer-events: none; }
+.panel-label {
+  position: absolute; font-size: 0.85rem; font-weight: 600; background: rgba(255, 255, 255, 0.9); padding: 1px 8px;
+  border-left: 4px solid var(--base); border-radius: 2px;
+}
+.panel-label.legend { border-left: none; padding: 3px 8px; }
+.panel-label.legend div { border-left: 4px solid var(--base); padding-left: 6px; margin: 2px 0; font-weight: 600; }
+.nogl { padding: 24px; color: var(--ink-3); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 10px;
+  font-size: 0.9rem; color: var(--ink-2); }
+.controls button {
+  font: inherit; padding: 4px 12px; border: 1px solid var(--line); background: #fff; border-radius: 999px; cursor: pointer; color: var(--ink);
+}
+.controls button:hover { border-color: #c3c9d6; }
+.controls input[type=range].time { width: 240px; }
+.controls label { display: inline-flex; align-items: center; gap: 4px; }
+.controls .clock { font-variant-numeric: tabular-nums; min-width: 92px; }
+.thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
+.thumbs button {
+  border: 2px solid transparent; padding: 0; background: none; cursor: pointer; border-radius: 8px; overflow: hidden; width: 132px;
+  text-align: left; font: inherit;
+}
+.thumbs button img { display: block; width: 132px; height: 99px; object-fit: cover; }
+.thumbs button span { display: block; font-size: 0.76rem; color: var(--ink-2); padding: 3px 5px; line-height: 1.25; }
+.thumbs button.on { border-color: #1f232b; }
+
+/* one photograph, several sentences; training data */
+.row { display: grid; grid-template-columns: 300px 1fr; gap: 18px; margin-bottom: 22px; align-items: start; }
+.row .photo img { width: 100%; border-radius: 8px; display: block; }
+.row .photo .meta { color: var(--ink-3); font-size: 0.86rem; margin-top: 6px; }
+.row video { display: block; width: 100%; border-radius: 8px; background: #000; cursor: pointer; }
+.sents { margin: 8px 0 0; padding-left: 0; list-style: none; font-size: 0.95rem; }
+.sents li { margin: 3px 0; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 7px; vertical-align: -1px; }
+#engine-list h3 { margin-top: 30px; }
+#engine-list .lead { margin: 0 0 12px; max-width: none; }
+
+/* comparison: the input image and one video per method, labels above */
+.cmp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cmp-cell img, .cmp-cell video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #fff; }
+.cmp-cell video { cursor: pointer; }
+.cmp-label { font-weight: 500; font-size: 0.95rem; margin-bottom: 5px; border-left: 4px solid var(--base); padding-left: 7px; }
+.cmp-label.ours { border-left-color: var(--ours); color: var(--ours); }
+.cmp-label.input { border-left-color: transparent; padding-left: 0; }
+
+/* method */
+.figure { display: block; width: 100%; height: auto; margin: 4px 0 8px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px; margin-top: 16px; }
+.cards .card { padding: 14px 16px; }
+.cards .card h3 { margin: 0 0 6px; }
+.cards .card p { margin: 0; font-size: 0.94rem; color: var(--ink-2); }
+
+/* results at a glance */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; max-width: 1080px; margin: 0 auto; }
+.stat { border: 1px solid var(--line); border-radius: 12px; padding: 18px 16px 16px; text-align: center; }
+.stat b { display: block; font-size: 2.1rem; font-weight: 500; line-height: 1.15; margin-bottom: 6px; color: var(--ours); }
+.stat span { display: block; color: var(--ink-2); font-size: 0.92rem; line-height: 1.5; }
+
+/* BibTeX */
+.bib { position: relative; }
+.bib pre {
+  margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #f7f8fa; overflow-x: auto;
+  font: 0.86rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink);
+}
+.bib .copy {
+  position: absolute; top: 10px; right: 10px; font: inherit; font-size: 0.85rem; padding: 3px 12px; border: 1px solid var(--line);
+  border-radius: 999px; background: #fff; color: var(--ink-2); cursor: pointer;
+}
+.bib .copy:hover { border-color: #c3c9d6; }
+#ack p { color: var(--ink-2); }
+
+footer { margin-top: 56px; padding-bottom: 48px; }
+
+@media (max-width: 860px) {
+  body { font-size: 15.5px; }
+  header.hero { padding-top: 48px; }
+  .title { font-size: 1.9rem; }
+  h2 { font-size: 1.5rem; }
+  section { margin-top: 56px; }
+}
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr; }
+  .cmp-grid { grid-template-columns: repeat(2, 1fr); }
+  .controls input[type=range].time { width: 150px; }
+  .thumbs button, .thumbs button img { width: 100px; }
+  .thumbs button img { height: 75px; }
+}
+@media (max-width: 560px) {
+  .title { font-size: 1.55rem; }
+  .title br { display: none; }
+  .authors { font-size: 1.02rem; gap: 2px 14px; }
+  .abstract { text-align: left; }
+}

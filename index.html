@@ -4,79 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RoomActor: Metric Human Motion from a Single Photograph and a Sentence</title>
-  <meta name="description" content="RoomActor: metric human motion from a single photograph and a sentence. Paper on arXiv; code and results coming soon.">
+  <meta name="description" content="RoomActor turns one photograph of a room with a person in it, and one sentence, into that person's motion in metric 3D. It is trained on verified clips of a video generator instead of motion capture.">
   <meta property="og:title" content="RoomActor: Metric Human Motion from a Single Photograph and a Sentence">
-  <meta property="og:description" content="Paper on arXiv; code and results coming soon.">
+  <meta property="og:description" content="One photograph and one sentence in, the person's metric 3D motion out. Trained on verified clips of a video generator instead of motion capture.">
   <meta property="og:url" content="https://jingong-chen.github.io/RoomActor/">
+  <meta property="og:image" content="https://jingong-chen.github.io/RoomActor/static/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <style>
-    :root {
-      --ink: #1d2433;
-      --ink-2: #4a5468;
-      --ink-3: #7a8396;
-      --accent: #4b5bd8;
-      --accent-2: #22b5d6;
-      --radius: 14px;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; }
-    body {
-      min-height: 100vh;
-      color: var(--ink);
-      background: #fff;
-      font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 16.5px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, .authors, .pill, .soon b { font-family: "Google Sans", "Noto Sans", system-ui, sans-serif; }
-    header { max-width: 1100px; margin: 0 auto; padding: 72px 16px 8px; text-align: center; }
-    .title { font-size: 2.6rem; line-height: 1.22; font-weight: 500; margin: 0 0 22px; letter-spacing: -0.015em; }
-    .wordmark {
-      font-weight: 700;
-      background: linear-gradient(100deg, var(--accent-2) 0%, var(--accent) 55%, #7a3fd0 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .authors { font-size: 1.18rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; color: #2b3a8f; }
-    .authors sup, .affils sup, .notes sup { font-size: 0.68em; margin-left: 1px; }
-    .break { flex-basis: 100%; height: 0; }
-    .affils { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; color: var(--ink-2); font-size: 1rem; }
-    .notes { margin-top: 6px; color: var(--ink-3); font-size: 0.92rem; }
-    .links { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px;
-      background: #1f232b; color: #fff; font-size: 1rem; text-decoration: none;
-      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
-    }
-    a.pill:hover { background: #363c49; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
-    .pill.off { background: #eceef3; color: var(--ink-3); cursor: default; }
-    .pill i { font-size: 1.05rem; }
-    main { max-width: 900px; margin: 0 auto; padding: 40px 16px 72px; }
-    .soon {
-      text-align: center; padding: 28px 22px; border: 1px solid #dfe6fb; border-radius: var(--radius);
-      background: linear-gradient(180deg, #f4f7ff, #f9fbff); color: #26304a;
-    }
-    .soon b { display: block; font-size: 1.5rem; font-weight: 500; margin-bottom: 6px; }
-    @media (max-width: 860px) {
-      body { font-size: 15.5px; }
-      header { padding-top: 48px; }
-      .title { font-size: 1.9rem; }
-    }
-    @media (max-width: 560px) {
-      .title { font-size: 1.55rem; }
-      .title br { display: none; }
-      .authors { font-size: 1.02rem; gap: 2px 14px; }
-    }
-  </style>
+  <link rel="stylesheet" href="static/css/style.css">
 </head>
 <body>
-<header>
+<header class="hero">
   <h1 class="title"><span class="wordmark">RoomActor</span>: Metric Human Motion <br>from a Single Photograph and a Sentence</h1>
   <div class="authors">
     <span>Jingong Chen<sup>1</sup></span>
@@ -96,10 +39,129 @@
     <a class="pill" href="https://arxiv.org/pdf/2612.08348"><i class="fas fa-file-pdf"></i>Paper</a>
     <a class="pill" href="https://arxiv.org/abs/2612.08348"><i class="ai ai-arxiv"></i>arXiv</a>
     <span class="pill off" title="Coming soon"><i class="fab fa-github"></i>Code</span>
+    <a class="pill" href="#bibtex"><i class="fas fa-quote-right"></i>BibTeX</a>
   </nav>
 </header>
-<main>
-  <div class="soon"><b>Coming soon</b>The code, videos and interactive 3D results will appear on this page.</div>
-</main>
+
+<section class="wide teaser">
+  <video id="teaser" autoplay muted loop playsinline controls preload="auto" poster="static/video/roomactor.jpg" src="static/video/roomactor.mp4"></video>
+  <p class="caption">RoomActor in rooms it never saw during training, one photograph and one sentence per clip, followed by one
+    photograph with two sentences and two clips of its training data.</p>
+</section>
+
+<section class="narrow">
+  <p class="tldr"><b>TL;DR</b>&nbsp; RoomActor turns one photograph of a room with a person in it, and one sentence, into that
+    person's motion in metric 3D. It is trained without motion capture, on clips of a video generator that were reconstructed in
+    metric 3D and checked against their instructions.</p>
+</section>
+
+<section class="narrow" id="abstract-sec">
+  <h2>Abstract</h2>
+  <p class="abstract">Scene-aware motion models learn to generate instruction-following human motion from motion capture paired
+    with a limited number of scanned rooms, typically require a room scan at test time, and generalize poorly beyond their
+    training environments. Video generators are trained on far more diverse indoor scenes and can animate a person in a single
+    photograph, but their outputs lack explicit metric 3D geometry, and many do not follow the instruction. We present RoomActor,
+    a motion model that generates instruction-following human motion in a room from a single photograph without motion-capture
+    training. Our key observation is that a video generator can provide training supervision once its clips are reconstructed in
+    metric 3D and verified against their instructions. A counterfactual data engine prompts the same photograph with multiple
+    instructions, recovers the human motion and scene geometry of each clip in a common metric frame, and retains only clips
+    that reach their goals. Using these verified clips, we train a scene-aware motion model that represents the scene as a
+    height map and the target as a region. From a single view of real ScanNet scans, RoomActor achieves a 75% zero-shot success
+    rate in 0.12 s per motion (68% with depth estimated from RGB alone). On the official HUMANISE test scenes, it performs
+    comparably to two scan-based methods trained on motion-capture data from the benchmark (74% versus 70% and 75%). When
+    restricted to the same single view, these methods drop below 68%, and their success rates fall to at most 13% in rooms
+    outside ScanNet, where RoomActor achieves 40 to 61%. These results demonstrate that verified video-generated motion can serve
+    as an alternative to motion capture for training scene-aware motion models, with stronger generalization to unseen
+    environments.</p>
+</section>
+
+<section class="wide" id="photos">
+  <h2>Motions in rooms never seen in training</h2>
+  <p class="lead" id="photos-lead"></p>
+  <div class="tabs" id="photos-tabs"></div>
+  <div class="grid" id="photos-grid"></div>
+</section>
+
+<section class="wide" id="interactive">
+  <h2>Interactive 3D</h2>
+  <p class="lead" id="interactive-lead"></p>
+  <div class="thumbs" id="gal-thumbs"></div>
+  <div class="viewer-wrap">
+    <div class="pcd" id="gal-viewer"></div>
+    <div class="controls" id="gal-controls"></div>
+  </div>
+</section>
+
+<section class="wide" id="multi">
+  <h2>One photograph, several sentences</h2>
+  <p class="lead" id="multi-lead"></p>
+  <div id="multi-list"></div>
+</section>
+
+<section class="wide" id="compare">
+  <h2>Same input, every method</h2>
+  <p class="lead" id="compare-lead"></p>
+  <div class="tabs" id="cmp-groups"></div>
+  <div class="tabs small" id="cmp-clips"></div>
+  <div id="cmp-video-wrap"></div>
+</section>
+
+<section class="wide" id="method">
+  <h2>How it works</h2>
+  <img class="figure" id="method-img" alt="Overview of RoomActor: the data engine, the grounder and the motion model">
+  <div class="cards" id="method-cards"></div>
+</section>
+
+<section class="wide" id="engine">
+  <h2>Training data from a video generator</h2>
+  <p class="lead" id="engine-lead"></p>
+  <div id="engine-list"></div>
+</section>
+
+<section class="wide" id="results">
+  <h2>Results at a glance</h2>
+  <div class="stats">
+    <div class="stat"><b>75%</b><span>success from a single view of real ScanNet scans, zero-shot; 68% with depth estimated from
+      RGB alone</span></div>
+    <div class="stat"><b>40&ndash;61%</b><span>success in rooms outside ScanNet, where scan-based methods trained on motion capture
+      reach at most 13%</span></div>
+    <div class="stat"><b>0.12 s</b><span>per motion, for the whole pipeline on one GPU</span></div>
+    <div class="stat"><b>6,302</b><span>verified clips of a video generator for training, without motion capture</span></div>
+  </div>
+  <p class="lead center">The full comparisons and ablations are in the <a href="https://arxiv.org/abs/2612.08348">paper</a>.</p>
+</section>
+
+<section class="narrow" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button type="button" class="copy" id="bib-copy" title="Copy to the clipboard"><i class="far fa-copy"></i> Copy</button>
+    <pre id="bib-text">@article{chen2026roomactor,
+  title   = {RoomActor: Metric Human Motion from a Single Photograph and a Sentence},
+  author  = {Chen, Jingong and Jun, Sanghyeon and Cheng, Yunhao and Dhiman, Vikas and
+             Li, Peiyu and Won, Kwanghee},
+  journal = {arXiv preprint arXiv:2612.08348},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+
+<section class="narrow" id="ack">
+  <h2>Acknowledgments</h2>
+  <p>This work was supported by the U.S. National Science Foundation under Grant No. 2316400.</p>
+  <p>RoomActor builds on <a href="https://github.com/Wan-Video/Wan2.2">Wan 2.2</a>,
+    <a href="https://github.com/QwenLM/Qwen-Image">Qwen-Image</a>, <a href="https://github.com/zju3dv/GVHMR">GVHMR</a>,
+    <a href="https://github.com/facebookresearch/vggt-omega">VGGT-&Omega;</a>,
+    <a href="https://github.com/facebookresearch/dinov2">DINOv2</a> and <a href="https://smpl-x.is.tue.mpg.de/">SMPL-X</a>, and is
+    evaluated on <a href="http://www.scan-net.org/">ScanNet</a> with the
+    <a href="https://github.com/Silverster98/HUMANISE">HUMANISE</a> benchmark and on
+    <a href="https://aihabitat.org/datasets/hm3d/">HM3D</a>. We thank the authors of Afford-Motion, Cen et al., LINGO and
+    Kimodo for releasing the code, models or results that we compare against.</p>
+</section>
+
+<footer class="narrow"></footer>
+
+<script src="static/data/manifest.js"></script>
+<script src="static/js/viewer.js"></script>
+<script src="static/js/app.js"></script>
 </body>
 </html>
