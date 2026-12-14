@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RoomActor: Metric Human Motion from a Single Photograph and a Sentence</title>
-  <meta name="description" content="RoomActor: metric human motion from a single photograph and a sentence. Paper, code and results coming soon.">
+  <meta name="description" content="RoomActor: metric human motion from a single photograph and a sentence. Paper on arXiv; code and results coming soon.">
   <meta property="og:title" content="RoomActor: Metric Human Motion from a Single Photograph and a Sentence">
-  <meta property="og:description" content="Paper, code and results coming soon.">
+  <meta property="og:description" content="Paper on arXiv; code and results coming soon.">
   <meta property="og:url" content="https://jingong-chen.github.io/RoomActor/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,8 +51,11 @@
     .links { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px;
-      background: #eceef3; color: var(--ink-3); font-size: 1rem; cursor: default;
+      background: #1f232b; color: #fff; font-size: 1rem; text-decoration: none;
+      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
     }
+    a.pill:hover { background: #363c49; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+    .pill.off { background: #eceef3; color: var(--ink-3); cursor: default; }
     .pill i { font-size: 1.05rem; }
     main { max-width: 900px; margin: 0 auto; padding: 40px 16px 72px; }
     .soon {
@@ -89,14 +92,14 @@
     <span><sup>2</sup>University of Maine System</span>
   </div>
   <div class="notes"><sup>*</sup>Corresponding author</div>
-  <nav class="links" aria-label="Links, coming soon">
-    <span class="pill" title="Coming soon"><i class="fas fa-file-pdf"></i>Paper</span>
-    <span class="pill" title="Coming soon"><i class="ai ai-arxiv"></i>arXiv</span>
-    <span class="pill" title="Coming soon"><i class="fab fa-github"></i>Code</span>
+  <nav class="links" aria-label="Links">
+    <a class="pill" href="https://arxiv.org/pdf/2612.08348"><i class="fas fa-file-pdf"></i>Paper</a>
+    <a class="pill" href="https://arxiv.org/abs/2612.08348"><i class="ai ai-arxiv"></i>arXiv</a>
+    <span class="pill off" title="Coming soon"><i class="fab fa-github"></i>Code</span>
   </nav>
 </header>
 <main>
-  <div class="soon"><b>Coming soon</b>The paper, code, videos and interactive 3D results will appear on this page.</div>
+  <div class="soon"><b>Coming soon</b>The code, videos and interactive 3D results will appear on this page.</div>
 </main>
 </body>
 </html>
