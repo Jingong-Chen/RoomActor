@@ -105,9 +105,9 @@ window.RA_MANIFEST = {
   "lead": "The same motions in 3D, in meters. The points are the room lifted from the photograph, the gray body is the starting pose of the person in the photograph, the blue body is the generated motion and the amber points are the target region that RoomActor predicts for the sentence. Drag to orbit, right-drag or shift-drag to pan, scroll to zoom and double-click to reset the view.",
   "items": [
    {
-    "scene": "ours_obstacle_living_0332__to_sofa__P0_s0",
+    "scene": "ours_obstacle_living_0941__to_sofa__P0_s0",
     "sentence": "walk to the sofa",
-    "thumb": "static/thumbs/ours_obstacle_living_0332__to_sofa__P0_s0.jpg",
+    "thumb": "static/thumbs/ours_obstacle_living_0941__to_sofa__P0_s0.jpg",
     "label": "walk to the sofa"
    },
    {
@@ -133,12 +133,6 @@ window.RA_MANIFEST = {
     "sentence": "kneel / sit on the floor",
     "thumb": "static/thumbs/multi_hallway_0608.jpg",
     "label": "2 sentences, one image"
-   },
-   {
-    "scene": "ours_obstacle_living_0941__to_sofa__P0_s0",
-    "sentence": "walk to the sofa",
-    "thumb": "static/thumbs/ours_obstacle_living_0941__to_sofa__P0_s0.jpg",
-    "label": "walk to the sofa"
    },
    {
     "scene": "ours_office_0203__walk_desk__last__sit_chair",
