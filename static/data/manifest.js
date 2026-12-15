@@ -111,12 +111,6 @@ window.RA_MANIFEST = {
     "label": "walk to the sofa"
    },
    {
-    "scene": "ours_bedroom_0100_rp0__sit_bed",
-    "sentence": "sit on the bed",
-    "thumb": "static/thumbs/ours_bedroom_0100_rp0__sit_bed.jpg",
-    "label": "sit on the bed"
-   },
-   {
     "scene": "ours_garage_s0109__stand_up_chair",
     "sentence": "stand up from the chair",
     "thumb": "static/thumbs/ours_garage_s0109__stand_up_chair.jpg",
@@ -129,21 +123,15 @@ window.RA_MANIFEST = {
     "label": "sit on the floor"
    },
    {
-    "scene": "ours_bedroom_0008__free_kneel__last__get_up_floor",
-    "sentence": "stand up from the floor",
-    "thumb": "static/thumbs/ours_bedroom_0008__free_kneel__last__get_up_floor.jpg",
-    "label": "stand up from the floor"
-   },
-   {
     "scene": "ours_cafe_0503__free_walk_forward",
     "sentence": "walk forward a few steps",
     "thumb": "static/thumbs/ours_cafe_0503__free_walk_forward.jpg",
     "label": "walk forward a few steps"
    },
    {
-    "scene": "multi_bedroom_0100",
-    "sentence": "sit on the bed / walk forward a few steps",
-    "thumb": "static/thumbs/multi_bedroom_0100.jpg",
+    "scene": "multi_hallway_0608",
+    "sentence": "kneel / sit on the floor",
+    "thumb": "static/thumbs/multi_hallway_0608.jpg",
     "label": "2 sentences, one image"
    },
    {
@@ -176,21 +164,21 @@ window.RA_MANIFEST = {
   "lead": "Different sentences for the same photograph. Every motion starts from the person in the photograph and follows its own sentence.",
   "items": [
    {
-    "photo": "static/video/multi_bedroom_0100_photo.jpg",
-    "video": "static/video/multi_bedroom_0100.mp4",
-    "poster": "static/video/multi_bedroom_0100.jpg",
+    "photo": "static/video/multi_hallway_0608_photo.jpg",
+    "video": "static/video/multi_hallway_0608.mp4",
+    "poster": "static/video/multi_hallway_0608.jpg",
     "sentences": [
      {
-      "text": "sit on the bed",
+      "text": "kneel",
       "color": "#2966AD"
      },
      {
-      "text": "walk forward a few steps",
+      "text": "sit on the floor",
       "color": "#C9822B"
      }
     ],
     "meta": "input photograph (test room)",
-    "scene": "multi_bedroom_0100"
+    "scene": "multi_hallway_0608"
    }
   ]
  },

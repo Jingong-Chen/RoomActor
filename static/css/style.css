@@ -116,7 +116,7 @@ a.pill:hover { background: #363c49; text-decoration: none; transform: translateY
 .controls input[type=range].time { width: 240px; }
 .controls label { display: inline-flex; align-items: center; gap: 4px; }
 .controls .clock { font-variant-numeric: tabular-nums; min-width: 92px; }
-.thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
+.thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 14px; max-width: 700px; }   /* 5 per row: 9 examples as 5 + 4 */
 .thumbs button {
   border: 2px solid transparent; padding: 0; background: none; cursor: pointer; border-radius: 8px; overflow: hidden; width: 132px;
   text-align: left; font: inherit;

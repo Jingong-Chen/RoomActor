@@ -114,8 +114,13 @@
       var c = G.items[i];
       Array.prototype.forEach.call(th.children, function (b, j) { b.classList.toggle('on', j === i); });
       V.getScene(c.scene).then(function (sc) {
-        var all = sc.bodies.map(function (b, k) { return k; });
-        viewer.show(sc, [{bodies: all, label: all.length > 1 ? '' : quote(c.sentence)}]);
+        // one photograph, several sentences: one panel per sentence, side by side as in the video (stacked on narrow screens),
+        // so that motions that stay in place do not overlap
+        var n = sc.bodies.length, narrow = $('gal-viewer').clientWidth < 640;
+        viewer.cols = n > 1 && !narrow ? n : 1;
+        viewer.aspect = n > 1 ? 4 / 3 : 16 / 9;
+        viewer.show(sc, n > 1 ? sc.bodies.map(function (b, k) { return {body: k, label: quote(b.label)}; })
+          : [{bodies: [0], label: quote(c.sentence)}]);
       }).catch(function (e) { if (window.console) console.error(e); });
     }
     G.items.forEach(function (c, i) {
